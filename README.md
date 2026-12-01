@@ -1,16 +1,18 @@
-# ARCKHÉVOX
+[![arckhe-inemavox — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemavox/)
+
+# arckheVOX
 
 <p align="center">
-  <img src="docs/ARCKHÉvox.jpg" alt="ARCKHÉVOX - Suite de Voz com IA" width="800"/>
+  <img src="docs/arckhevox.jpg" alt="arckheVOX - Suite de Voz com IA" width="800"/>
 </p>
 
-Suite de voz com IA local. Dubla, transcreve, corta e baixa videos com modelos rodando direto na GPU â€” sem custo de API, sem nuvem. Interface web com monitor em tempo real.
+Suite de voz com IA local. Dubla, transcreve, corta e baixa videos com modelos rodando direto na GPU — sem custo de API, sem nuvem. Interface web com monitor em tempo real.
 
 **Versao atual: 1.9.3**
 
-> **Esta e a versao GPU-first do ARCKHÉVOX.** Requer GPU com pelo menos ~8 GB de VRAM
+> **Esta e a versao GPU-first do arckheVOX.** Requer GPU com pelo menos ~8 GB de VRAM
 > para rodar Chatterbox TTS/VC e Whisper local. Se voce precisa rodar em maquina
-> **sem GPU** (VPS, laptop antigo, servidor cloud basico), use o **ARCKHÉVOX 2** â€”
+> **sem GPU** (VPS, laptop antigo, servidor cloud basico), use o **arckheVOX 2** —
 > mesmo produto, mas tudo via API cloud (Groq, OpenAI) ou processamento em CPU.
 
 ---
@@ -29,40 +31,40 @@ Suite de voz com IA local. Dubla, transcreve, corta e baixa videos com modelos r
 ## Arquitetura
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    Frontend (Next.js)                         â”‚
-â”‚                    http://localhost:3010                      â”‚
-â”‚  Dashboard | Dublar | Transcrever | Cortar | Baixar | Jobs  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                           â”‚ REST + WebSocket
-                           â”‚ (proxy /api/* â†’ :8010)
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                   Backend (FastAPI)                           â”‚
-â”‚                   http://localhost:8010                       â”‚
-â”‚  Job Manager | Model Manager | System Monitor | WebSocket    â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-           â”‚ subprocess (venv Python)           â”‚ HTTP
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  Pipelines (Python + venv)  â”‚  â”‚  Ollama (Docker container)  â”‚
-â”‚  dublar_pro_v5.py           â”‚  â”‚  http://localhost:11434      â”‚
-â”‚  clipar_v1.py               â”‚  â”‚  qualquer modelo GGUF        â”‚
-â”‚  transcrever_v1.py          â”‚  â”‚  GPU: NVIDIA GB10 (iGPU)    â”‚
-â”‚  baixar_v1.py               â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-           â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                     Motores de IA (GPU)                       â”‚
-â”‚  ASR: Whisper large-v3, Parakeet 1.1B                        â”‚
-â”‚  TTS: Edge TTS, Chatterbox, XTTS, Piper                      â”‚
-â”‚  Traducao: M2M100, Ollama (LLM local)                        â”‚
-â”‚  LLM: Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter  â”‚
-â”‚  Clone de Voz: Chatterbox TTS + Voice Conversion (S3Gen)     â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────────┐
+│                    Frontend (Next.js)                         │
+│                    http://localhost:3010                      │
+│  Dashboard | Dublar | Transcrever | Cortar | Baixar | Jobs  │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ REST + WebSocket
+                           │ (proxy /api/* → :8010)
+┌──────────────────────────▼──────────────────────────────────┐
+│                   Backend (FastAPI)                           │
+│                   http://localhost:8010                       │
+│  Job Manager | Model Manager | System Monitor | WebSocket    │
+└──────────┬───────────────────────────────────┬──────────────┘
+           │ subprocess (venv Python)           │ HTTP
+┌──────────▼──────────────────┐  ┌─────────────▼──────────────┐
+│  Pipelines (Python + venv)  │  │  Ollama (Docker container)  │
+│  dublar_pro_v5.py           │  │  http://localhost:11434      │
+│  clipar_v1.py               │  │  qualquer modelo GGUF        │
+│  transcrever_v1.py          │  │  GPU: NVIDIA GB10 (iGPU)    │
+│  baixar_v1.py               │  └────────────────────────────┘
+└──────────┬──────────────────┘
+           │
+┌──────────▼──────────────────────────────────────────────────┐
+│                     Motores de IA (GPU)                       │
+│  ASR: Whisper large-v3, Parakeet 1.1B                        │
+│  TTS: Edge TTS, Chatterbox, XTTS, Piper                      │
+│  Traducao: M2M100, Ollama (LLM local)                        │
+│  LLM: Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter  │
+│  Clone de Voz: Chatterbox TTS + Voice Conversion (S3Gen)     │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### Como o projeto roda
 
-O ARCKHÉvox roda **diretamente no host** (sem Docker para API e frontend). O Ollama e unico componente em Docker:
+O arckhevox roda **diretamente no host** (sem Docker para API e frontend). O Ollama e unico componente em Docker:
 
 | Componente | Modo | Porta |
 |---|---|---|
@@ -112,7 +114,7 @@ cd web && npm install && npm run dev -- -p 3010 -H 0.0.0.0 &
 - Cards de acao rapida para cada funcionalidade
 - Tabela de jobs recentes com tipo, status e link para detalhes
 
-### Baixar Video (`/download`) â€” *novo em v5.3.0*
+### Baixar Video (`/download`) — *novo em v5.3.0*
 - Cole o link do video (YouTube, TikTok, Instagram, Facebook, Twitter/X, Twitch, +1000 sites)
 - Escolha a qualidade: Melhor, 1080p, 720p, 480p ou So Audio (MP3)
 - Acompanhe o progresso do download em tempo real
@@ -167,10 +169,10 @@ Cada script tem documentacao detalhada com todos os parametros, exemplos e dicas
 
 | Script | Documentacao |
 |--------|-------------|
-| `baixar_v1.py` | [docs/baixar.md](docs/baixar.md) â€” qualidades, sites suportados, exemplos |
-| `dublar_pro_v5.py` | [docs/dublar.md](docs/dublar.md) â€” pipeline, TTS, sync, traducao |
-| `transcrever_v1.py` | [docs/transcrever.md](docs/transcrever.md) â€” ASR, formatos de saida, idiomas |
-| `clipar_v1.py` | [docs/cortar.md](docs/cortar.md) â€” modo manual, modo viral, providers LLM |
+| `baixar_v1.py` | [docs/baixar.md](docs/baixar.md) — qualidades, sites suportados, exemplos |
+| `dublar_pro_v5.py` | [docs/dublar.md](docs/dublar.md) — pipeline, TTS, sync, traducao |
+| `transcrever_v1.py` | [docs/transcrever.md](docs/transcrever.md) — ASR, formatos de saida, idiomas |
+| `clipar_v1.py` | [docs/cortar.md](docs/cortar.md) — modo manual, modo viral, providers LLM |
 
 ### Exemplos rapidos
 
@@ -215,7 +217,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | POST | `/api/ollama/stop` | Parar servico Ollama |
 | POST | `/api/ollama/pull` | Baixar modelo Ollama |
 
-### Jobs â€” Criar
+### Jobs — Criar
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -227,7 +229,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | POST | `/api/jobs/cut` | Criar job de corte de clips |
 | POST | `/api/jobs/cut/upload` | Criar job de corte com upload |
 
-### Jobs â€” Gerenciar
+### Jobs — Gerenciar
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -238,7 +240,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | DELETE | `/api/jobs/{id}?delete=true` | Excluir job e arquivos |
 | POST | `/api/jobs/{id}/retry` | Re-tentar job falho |
 
-### Jobs â€” Resultados
+### Jobs — Resultados
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -317,28 +319,28 @@ curl http://localhost:8010/api/jobs/JOB_ID
 
 ```
 jobs/
-â””â”€â”€ {job_id}/
-    â”œâ”€â”€ config.json          # Configuracao do job
-    â”œâ”€â”€ output.log           # Logs de execucao
-    â”œâ”€â”€ stage_times.json     # Tempo por etapa
-    â”œâ”€â”€ dub_work/
-    â”‚   â””â”€â”€ checkpoint.json  # Progresso (last_step_num)
-    â”‚
-    â”œâ”€â”€ dublado/             # Jobs de dublagem
-    â”‚   â””â”€â”€ video_dublado.mp4
-    â”‚
-    â”œâ”€â”€ transcription/       # Jobs de transcricao
-    â”‚   â”œâ”€â”€ transcript.srt
-    â”‚   â”œâ”€â”€ transcript.txt
-    â”‚   â””â”€â”€ transcript.json
-    â”‚
-    â”œâ”€â”€ clips/               # Jobs de corte
-    â”‚   â”œâ”€â”€ clip_01.mp4
-    â”‚   â”œâ”€â”€ clip_02.mp4
-    â”‚   â””â”€â”€ clips.zip
-    â”‚
-    â””â”€â”€ download/            # Jobs de download
-        â””â”€â”€ video.mp4
+└── {job_id}/
+    ├── config.json          # Configuracao do job
+    ├── output.log           # Logs de execucao
+    ├── stage_times.json     # Tempo por etapa
+    ├── dub_work/
+    │   └── checkpoint.json  # Progresso (last_step_num)
+    │
+    ├── dublado/             # Jobs de dublagem
+    │   └── video_dublado.mp4
+    │
+    ├── transcription/       # Jobs de transcricao
+    │   ├── transcript.srt
+    │   ├── transcript.txt
+    │   └── transcript.json
+    │
+    ├── clips/               # Jobs de corte
+    │   ├── clip_01.mp4
+    │   ├── clip_02.mp4
+    │   └── clips.zip
+    │
+    └── download/            # Jobs de download
+        └── video.mp4
 ```
 
 ---
@@ -346,37 +348,37 @@ jobs/
 ## Estrutura do Projeto
 
 ```
-ARCKHÉvox/
-â”œâ”€â”€ dublar_pro_v5.py          # Pipeline de dublagem (10 etapas)
-â”œâ”€â”€ transcrever_v1.py         # Pipeline de transcricao (4 etapas)
-â”œâ”€â”€ clipar_v1.py              # Pipeline de corte de clips
-â”œâ”€â”€ baixar_v1.py              # Download via yt-dlp
-â”œâ”€â”€ requirements.txt          # Dependencias Python do pipeline
-â”œâ”€â”€ Dockerfile                # Container GPU (base: nvidia/pytorch:25.01-py3)
-â”‚
-â”œâ”€â”€ api/                      # Backend FastAPI
-â”‚   â”œâ”€â”€ server.py             # Endpoints REST + WebSocket (versao APP_VERSION)
-â”‚   â”œâ”€â”€ job_manager.py        # Gerenciador de fila e execucao dos jobs
-â”‚   â”œâ”€â”€ model_manager.py      # Opcoes de modelos, vozes, idiomas, Ollama
-â”‚   â”œâ”€â”€ system_monitor.py     # Monitor GPU/CPU/RAM/disco
-â”‚   â””â”€â”€ stats_tracker.py      # Estatisticas e ETAs aprendidos
-â”‚
-â””â”€â”€ web/                      # Frontend Next.js
-    â”œâ”€â”€ next.config.ts        # Proxy reverso para /api â†’ :8000
-    â””â”€â”€ src/
-        â”œâ”€â”€ app/
-        â”‚   â”œâ”€â”€ layout.tsx        # Navbar + tema escuro
-        â”‚   â”œâ”€â”€ page.tsx          # Dashboard
-        â”‚   â”œâ”€â”€ nav-version.tsx   # Versao dinamica no navbar
-        â”‚   â”œâ”€â”€ new/page.tsx      # Formulario de dublagem
-        â”‚   â”œâ”€â”€ transcribe/page.tsx  # Formulario de transcricao
-        â”‚   â”œâ”€â”€ cut/page.tsx      # Formulario de corte
-        â”‚   â”œâ”€â”€ download/page.tsx # Formulario de download
-        â”‚   â””â”€â”€ jobs/
-        â”‚       â”œâ”€â”€ page.tsx      # Lista de jobs
-        â”‚       â””â”€â”€ [id]/page.tsx # Detalhe + progresso em tempo real
-        â””â”€â”€ lib/
-            â””â”€â”€ api.ts            # Funcoes de acesso a API
+arckhevox/
+├── dublar_pro_v5.py          # Pipeline de dublagem (10 etapas)
+├── transcrever_v1.py         # Pipeline de transcricao (4 etapas)
+├── clipar_v1.py              # Pipeline de corte de clips
+├── baixar_v1.py              # Download via yt-dlp
+├── requirements.txt          # Dependencias Python do pipeline
+├── Dockerfile                # Container GPU (base: nvidia/pytorch:25.01-py3)
+│
+├── api/                      # Backend FastAPI
+│   ├── server.py             # Endpoints REST + WebSocket (versao APP_VERSION)
+│   ├── job_manager.py        # Gerenciador de fila e execucao dos jobs
+│   ├── model_manager.py      # Opcoes de modelos, vozes, idiomas, Ollama
+│   ├── system_monitor.py     # Monitor GPU/CPU/RAM/disco
+│   └── stats_tracker.py      # Estatisticas e ETAs aprendidos
+│
+└── web/                      # Frontend Next.js
+    ├── next.config.ts        # Proxy reverso para /api → :8000
+    └── src/
+        ├── app/
+        │   ├── layout.tsx        # Navbar + tema escuro
+        │   ├── page.tsx          # Dashboard
+        │   ├── nav-version.tsx   # Versao dinamica no navbar
+        │   ├── new/page.tsx      # Formulario de dublagem
+        │   ├── transcribe/page.tsx  # Formulario de transcricao
+        │   ├── cut/page.tsx      # Formulario de corte
+        │   ├── download/page.tsx # Formulario de download
+        │   └── jobs/
+        │       ├── page.tsx      # Lista de jobs
+        │       └── [id]/page.tsx # Detalhe + progresso em tempo real
+        └── lib/
+            └── api.ts            # Funcoes de acesso a API
 ```
 
 ---
@@ -422,7 +424,7 @@ ARCKHÉvox/
 | Tipo | Motores | Detalhes |
 |------|---------|----------|
 | **TTS** | Edge TTS, Bark, XTTS, Piper | Ver [docs/dublar.md#motores-tts](docs/dublar.md#motores-tts) |
-| **ASR** | Whisper (tinyâ†’large-v3), Parakeet 1.1B | Ver [docs/transcrever.md#modelos-asr](docs/transcrever.md#modelos-asr) |
+| **ASR** | Whisper (tiny→large-v3), Parakeet 1.1B | Ver [docs/transcrever.md#modelos-asr](docs/transcrever.md#modelos-asr) |
 | **Traducao** | M2M100 418M/1.2B, Ollama | Ver [docs/dublar.md#motores-de-traducao](docs/dublar.md#motores-de-traducao) |
 | **LLM (corte viral)** | Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter | Ver [docs/cortar.md#providers-llm-modo-viral](docs/cortar.md#providers-llm-modo-viral) |
 
@@ -435,11 +437,11 @@ ARCKHÉvox/
 | Variavel | Padrao | Descricao |
 |----------|--------|-----------|
 | `JOBS_DIR` | `jobs/` | Diretorio para armazenar os jobs |
-| `DOCKER_GPU_IMAGE` | `ARCKHÉvox:gpu` | Imagem Docker com GPU |
+| `DOCKER_GPU_IMAGE` | `arckhevox:gpu` | Imagem Docker com GPU |
 | `OLLAMA_HOST` | `http://localhost:11434` | URL do servidor Ollama |
 | `NEXT_PUBLIC_API_URL` | `""` (relativo) | URL do backend para o frontend |
 
-### Docker â€” Flags obrigatorias
+### Docker — Flags obrigatorias
 
 ```bash
 docker run \
@@ -448,7 +450,7 @@ docker run \
   --ulimit memlock=-1 \
   --ulimit stack=67108864 \
   --network host \
-  ARCKHÉvox:gpu
+  arckhevox:gpu
 ```
 
 ---
@@ -461,7 +463,7 @@ docker run \
 curl http://localhost:8010/api/health
 # Se falhar, iniciar com o venv do projeto:
 ./venv/bin/uvicorn api.server:app --host 0.0.0.0 --port 8010 --reload
-# ATENCAO: nao usar python3 do sistema â€” dependencias estao no venv
+# ATENCAO: nao usar python3 do sistema — dependencias estao no venv
 ```
 
 ### Ollama nao responde
@@ -476,7 +478,7 @@ systemctl stop ollama && systemctl disable ollama
 docker start openclaw-ollama
 ```
 
-### Ollama nao usa GPU (GB10 iGPU â€” CUDA backend)
+### Ollama nao usa GPU (GB10 iGPU — CUDA backend)
 
 O Ollama (v0.17.4+) no GB10 usa `cuda_v13` para inferencia. Se a GPU nao for detectada (`library=cpu` nos logs), aplicar o fix:
 
@@ -488,11 +490,11 @@ docker exec openclaw-ollama bash -c "
 "
 docker restart openclaw-ollama
 
-# Verificar â€” deve aparecer "library=CUDA" e "NVIDIA GB10":
+# Verificar — deve aparecer "library=CUDA" e "NVIDIA GB10":
 docker logs openclaw-ollama 2>&1 | grep "inference compute"
 ```
 
-**Nota:** Nao substituir o `libggml-cuda.so` â€” o do jetpack6 quebra o NVML discovery.
+**Nota:** Nao substituir o `libggml-cuda.so` — o do jetpack6 quebra o NVML discovery.
 
 ### Job preso em "queued"
 
@@ -515,8 +517,8 @@ kill <PID>
 
 | Componente | Detalhes |
 |------------|----------|
-| GPU | NVIDIA GB10 Blackwell â€” CUDA 12.8, driver 580.95 |
-| CPU | ARM64 â€” 20 cores |
+| GPU | NVIDIA GB10 Blackwell — CUDA 12.8, driver 580.95 |
+| CPU | ARM64 — 20 cores |
 | RAM | 119 GB |
 | OS | Ubuntu 24.04 LTS |
 | Base Image | `nvcr.io/nvidia/pytorch:25.01-py3` |
@@ -535,7 +537,3 @@ kill <PID>
 | 1.8.0 | Clone de voz: Chatterbox TTS + Voice Conversion (S3Gen) |
 | 1.7.x | Facebook Reels com cookies do Firefox; fixes de compatibilidade |
 | 1.0.0 | Interface web com todas as funcionalidades principais |
-
----
-
-Projeto  - ARCKHÉe
